@@ -1,0 +1,6 @@
+{
+  "name": "Quote in Code",
+  "description": "End-to-end digital solutions company combining design, development, management, and growth to move businesses forward.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

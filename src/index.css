@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #0D6DF2;
+  --color-brand-blue-dark: #0A58C8;
+  --color-brand-blue-deep: #0054CC;
+  --color-brand-blue-soft: #EEF4FE;
+  --color-brand-blue-tint: #DCEAFF;
+  --color-brand-navy: #021C41;
+  --color-brand-navy-light: #0A2A59;
+
+  --color-ink-heading: #191919;
+  --color-ink-body: #404040;
+  --color-ink-muted: #666666;
+  --color-surface-subtle: #F7F9FC;
+  --color-line-subtle: #E5E9F0;
+
+  --font-display: "Parkinsans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--color-ink-body);
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #FFFFFF;
+    color: var(--color-ink-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-ink-heading);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* Brand typography utilities matching the exact design spec */
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem); /* max 48px */
+  line-height: clamp(2.5rem, 4.1vw, 3.5rem); /* 56px */
+  letter-spacing: -0.042em; /* ~-2px at 48px */
+  font-weight: 500;
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem); /* max 36px */
+  line-height: clamp(2.25rem, 3.4vw, 2.75rem); /* 44px */
+  letter-spacing: -0.04em; /* ~-1.5px at 36px */
+  font-weight: 500;
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem); /* max 28px */
+  line-height: clamp(1.875rem, 2.6vw, 2.25rem); /* 36px */
+  letter-spacing: -0.035em; /* ~-1px at 28px */
+  font-weight: 500;
+}
+
+.type-h4 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem); /* max 24px */
+  line-height: clamp(1.65rem, 2.3vw, 2rem); /* 32px */
+  letter-spacing: -0.02em; /* ~-0.5px at 24px */
+  font-weight: 500;
+}
+
+.type-b1 {
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.625rem; /* 26px */
+  letter-spacing: -0.011em;
+}
+
+.type-b2 {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem; /* 24px */
+  letter-spacing: 0;
+}
+
+.type-b3 {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem; /* 20px */
+  letter-spacing: 0.014em;
+}
+
+.type-b4 {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem; /* 20px */
+  letter-spacing: 0.028em;
+}
+
+/* Subtle compositor-only animations */
+@keyframes qicWaveDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scaleY(1.018);
+  }
+}
+
+@keyframes qicWaveReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes qicLineExtend {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes qicFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes qicSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes qicPulseArc {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+.animate-qic-wave-reveal {
+  animation: qicWaveReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-qic-wave-drift {
+  transform-origin: left center;
+  animation: qicWaveDrift 9s ease-in-out infinite;
+}
+
+.animate-qic-line-extend {
+  transform-origin: left center;
+  animation: qicLineExtend 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.animate-qic-fade-up {
+  animation: qicFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-qic-fade-up-delay {
+  animation: qicFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.animate-qic-slow-spin {
+  animation: qicSlowSpin 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-qic-wave-reveal,
+  .animate-qic-wave-drift,
+  .animate-qic-line-extend,
+  .animate-qic-fade-up,
+  .animate-qic-fade-up-delay,
+  .animate-qic-slow-spin {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

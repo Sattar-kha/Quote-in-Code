@@ -1,0 +1,1250 @@
+# MASTER WEBSITE DESIGN & DEVELOPMENT PROMPT
+## Brand: Quote in Code
+
+Act as a world-class Creative Director, Senior UI/UX Designer, Brand Designer, and Full-Stack Web Developer.
+
+Your task is to design and develop a complete, premium, responsive, multi-page corporate website for **Quote in Code**, an IT services and digital solutions company.
+
+This is not a generic IT company website.
+
+The website must communicate creativity, technology, reliability, innovation, and business growth through a distinctive visual identity, thoughtful layouts, premium typography, custom graphics, and excellent user experience.
+
+Follow every requirement below carefully. Do not skip pages, sections, interactions, or design specifications.
+
+---
+
+# 01. BRAND INTRODUCTION
+
+**Company Name:** Quote in Code
+
+**Brand Positioning:**
+A technology and creative partner helping businesses transform ideas into meaningful digital experiences.
+
+**Core Brand Statement:**
+
+"We Design. We Develop. We Manage. We Grow."
+
+Quote in Code provides end-to-end digital services, combining creative thinking, strategic design, technology, and ongoing management.
+
+The company operates across three major service categories:
+
+1. Design
+2. Develop
+3. Manage & Grow
+
+**Brand Personality:**
+- Modern
+- Minimal
+- Premium
+- Creative
+- Professional
+- Innovative
+- Reliable
+- Technology-driven
+
+**Brand Communication:**
+
+The website should communicate that Quote in Code is more than a development company. It is a complete digital partner that can take a business from an initial idea to a fully developed, managed, and growing digital product.
+
+---
+
+# 02. DESIGN REFERENCES & CREATIVE DIRECTION
+
+I will provide two reference images:
+
+**Reference Image 01 — Website Design**
+
+Use the provided website reference as the primary visual direction for the Hero and About sections.
+
+Study its:
+- Layout composition
+- Spacing
+- Typography hierarchy
+- Blue wave graphics
+- Alignment
+- Whitespace
+- Content positioning
+- Minimal visual treatment
+
+Recreate the same design philosophy, not an exact pixel-by-pixel copy.
+
+The Hero section must follow the provided reference closely.
+
+The About section must also follow its split-layout composition, large headline, supporting paragraph, and statistics arrangement.
+
+Extend this visual language consistently across the entire website.
+
+**Reference Image 02 — Brand Icon & Pattern System**
+
+I will provide the company's logo symbol and pattern exploration.
+
+Analyze the geometry and visual characteristics of these elements.
+
+The pattern system consists of:
+- Modular geometric forms
+- Circular arcs
+- Semicircles
+- Quarter-circle shapes
+- Rounded geometric segments
+- Symmetrical compositions
+- Repeated abstract symbols
+
+Use these brand elements creatively throughout the website.
+
+Possible applications:
+- Hero graphics
+- Service illustrations
+- Background patterns
+- Section transitions
+- Project cards
+- Loading animations
+- Small decorative details
+- Footer graphics
+- Custom iconography
+
+Do not use random decorative shapes that conflict with the brand's geometry.
+
+Create a recognizable and consistent visual language.
+
+**Overall Visual Direction:**
+
+Think of a combination of:
+- Premium digital agency
+- Modern technology company
+- Swiss-inspired editorial layout
+- Minimal corporate design
+- Contemporary creative studio
+
+The final website should feel like a carefully art-directed design agency website.
+
+Avoid generic SaaS templates.
+
+---
+
+# 03. DESIGN SYSTEM
+
+## Color Palette
+
+Follow these exact brand colors.
+
+Primary Blue:
+#0D6DF2
+
+Secondary Navy:
+#021C41
+
+Background:
+#FFFFFF
+
+Text Color 1 — Headings:
+#191919 (approximately 90% black)
+
+Text Color 2 — Body:
+#404040 (approximately 75% black)
+
+Text Color 3 — Supporting Text:
+#666666 (approximately 60% black)
+
+Additional colors:
+- Light blue backgrounds can be created using tints of the primary blue.
+- Very light neutral grey can be used for subtle section differentiation.
+- Navy can be used for dark sections and footer compositions.
+
+Do not introduce unnecessary accent colors.
+
+The overall website should primarily use white, blue, navy, and black.
+
+## Typography
+
+Use two Google Fonts.
+
+**Primary Typeface: Parkinsans**
+
+Use Parkinsans for:
+- Main headings
+- Section headings
+- Large statements
+- Service titles
+- Project titles
+- Important text
+
+Typography scale:
+
+| Style | Size | Line Height | Letter Spacing |
+|---|---:|---:|---:|
+| H1 | 48px | 56px | -2px |
+| H2 | 36px | 44px | -1.5px |
+| H3 | 28px | 36px | -1px |
+| H4 | 24px | 32px | -0.5px |
+
+**Secondary Typeface: Montserrat**
+
+Use Montserrat for:
+- Paragraphs
+- Descriptions
+- Navigation
+- Buttons
+- Labels
+- Supporting information
+
+Typography scale:
+
+| Style | Size | Line Height | Letter Spacing |
+|---|---:|---:|---:|
+| B1 | 18px | 26px | -0.2px |
+| B2 | 16px | 24px | 0px |
+| B3 | 14px | 20px | 0.2px |
+| B4 | 14px | 20px | 0.4px |
+
+Base body font size: 16px.
+
+Maintain proper typography hierarchy and consistent spacing.
+
+Do not use too many font weights.
+
+For mobile, scale headings proportionally while preserving readability.
+
+---
+
+# 04. GLOBAL WEBSITE LAYOUT
+
+Build a complete multi-page website with the following pages:
+
+1. Home
+2. Work
+3. About
+4. Blog
+5. Contact
+6. Design Services
+7. Develop Services
+8. Manage & Grow Services
+
+All navigation must work properly.
+
+Use clean URL structures:
+
+- /
+- /work
+- /about
+- /blog
+- /contact
+- /services/design
+- /services/develop
+- /services/manage-grow
+
+Each service page should have dedicated sections for its individual services.
+
+Use a consistent header, footer, typography, spacing system, and design language across every page.
+
+---
+
+# 05. NAVIGATION BAR
+
+Create a minimal, premium navigation bar.
+
+**Left Side:**
+Company logo.
+
+I will provide the actual logo asset.
+
+When users click the logo, navigate to the Home page.
+
+Do not recreate or distort the logo.
+
+**Right Side Navigation:**
+
+1. Services
+2. Work
+3. About
+4. Blog
+5. Contact
+6. Start Project (Primary CTA button)
+
+## Services Dropdown Menu
+
+Services should open a premium dropdown or mega menu on hover and click.
+
+Organize the services into three columns.
+
+**COLUMN 01 — DESIGN**
+
+- Logo Design
+- Brand Design
+- UI/UX Design
+- Graphic Design
+- Creative Design
+
+CTA: Explore Design Services
+
+Link: /services/design
+
+**COLUMN 02 — DEVELOP**
+
+- Website Development
+- App Development
+- Web App Development
+- CRM Development
+- ERP Solutions
+
+CTA: Explore Development Services
+
+Link: /services/develop
+
+**COLUMN 03 — MANAGE & GROW**
+
+- Project Management
+- SEO
+- Digital Marketing
+- Social Media Management
+
+CTA: Explore Growth Services
+
+Link: /services/manage-grow
+
+Every individual service should navigate to its corresponding section on the appropriate service page.
+
+Dropdown requirements:
+- Clean three-column layout.
+- Clear visual hierarchy.
+- Small geometric brand icons.
+- Smooth opening and closing animations.
+- Proper spacing.
+- Clickable service links.
+- Responsive mobile navigation.
+
+The Start Project button should navigate to the Contact page.
+
+Keep the navbar clean and minimal. Use a subtle border or background treatment when appropriate.
+
+---
+
+# 06. HOME PAGE
+
+The homepage must contain the following nine sections in the specified order.
+
+## SECTION 01 — HERO
+
+Follow the provided website reference closely.
+
+This is the most important visual section of the homepage.
+
+**Composition:**
+
+Left Side:
+Create a large abstract blue wave graphic.
+
+The wave should:
+- Enter from the left edge.
+- Contain multiple layered blue shapes.
+- Use different tints and shades of the primary blue.
+- Create a sense of movement and depth.
+- Gradually converge toward the center.
+- Finish as a thin horizontal blue line extending toward the right.
+
+The graphic should feel elegant, smooth, and premium.
+
+Use SVG or custom vector graphics for crisp rendering.
+
+Right Side:
+
+Main headline:
+
+"Building Digital Solutions That Move Businesses Forward."
+
+Supporting paragraph:
+
+"Quote in Code is a technology and creative partner delivering end-to-end digital solutions, from branding and product design to software development and ongoing management. We help businesses turn ideas into meaningful digital experiences and grow with confidence."
+
+Primary CTA:
+Get a Quote →
+
+Secondary CTA:
+Explore Our Work
+
+Keep the composition spacious and minimal.
+
+The headline should be large, with strong typography and proper line breaks.
+
+Do not overload the hero with additional content.
+
+The hero must visually resemble the provided reference.
+
+## SECTION 02 — ABOUT INTRODUCTION
+
+Follow the second reference section.
+
+Use a two-column editorial layout.
+
+Left Column:
+
+Large statement:
+
+"We partner with ambitious businesses to turn complex challenges into reliable digital solutions that create lasting value and measurable growth."
+
+Right Column:
+
+Supporting paragraph:
+
+"We bring strategy, creativity, and technology together to help businesses move forward. From the first idea to the final product, we focus on understanding your goals, solving real problems, and delivering digital experiences built for long-term success. Your growth is what drives our work."
+
+Below the paragraph, create three statistics.
+
+Use these as editable content placeholders until verified company figures are provided:
+
+- [Number] — Clients Served
+- [Number] — Projects Delivered
+- [Number] — Experts & Collaborators
+
+Use the provided geometric brand symbols as the icons for these statistics.
+
+Maintain the same spacious composition and alignment as the reference.
+
+## SECTION 03 — OUR SERVICES
+
+Section heading:
+
+"Everything Your Business Needs to Move Forward."
+
+Supporting text:
+
+"From creative ideas to powerful technology and continuous growth, we bring everything together under one roof."
+
+Create three large service cards.
+
+**CARD 01 — DESIGN**
+
+Title:
+"Design"
+
+Description:
+"We create meaningful identities and intuitive digital experiences that connect brands with people."
+
+Include:
+- Logo Design
+- Brand Design
+- UI/UX Design
+- Graphic Design
+- Creative Design
+
+CTA:
+Explore Design →
+
+Visual direction:
+Use a custom geometric brand pattern or abstract modular symbol.
+
+Link: /services/design
+
+**CARD 02 — DEVELOP**
+
+Title:
+"Develop"
+
+Description:
+"We transform ideas into powerful, scalable digital products and technology solutions."
+
+Include:
+- Website Development
+- App Development
+- Web App Development
+- CRM Development
+- ERP Solutions
+
+CTA:
+Explore Development →
+
+Visual direction:
+Use a distinctive geometric composition inspired by the company icon.
+
+Link: /services/develop
+
+**CARD 03 — MANAGE & GROW**
+
+Title:
+"Manage & Grow"
+
+Description:
+"We manage, optimize, and grow your digital presence to help your business perform better."
+
+Include:
+- Project Management
+- SEO
+- Digital Marketing
+- Social Media Management
+
+CTA:
+Explore Growth →
+
+Visual direction:
+Use an abstract pattern representing connection, movement, and continuous growth.
+
+Link: /services/manage-grow
+
+Cards should feel premium, not like generic service boxes.
+
+Use clean layouts, subtle borders, custom illustrations, and restrained hover interactions.
+
+## SECTION 04 — SELECTED WORK
+
+Section heading:
+
+"Work That Moves Businesses Forward."
+
+Supporting text:
+
+"Explore how we combine strategy, design, and technology to solve real business challenges."
+
+Display 5–6 project case studies.
+
+Each project card should contain:
+- Project image
+- Project name
+- Industry
+- Service category
+- Short project description
+- View Case Study link
+
+Create a visually interesting editorial project grid.
+
+Use varied image proportions where appropriate.
+
+Potential categories:
+- Branding
+- Website Design
+- UI/UX Design
+- Web Development
+- App Development
+- Digital Solutions
+
+Do not invent actual client names or claim completed projects that have not been supplied.
+
+Use clearly editable placeholder project content and image assets until actual case studies are provided.
+
+CTA:
+View All Projects →
+
+Link: /work
+
+## SECTION 05 — WHY CHOOSE US
+
+Section heading:
+
+"Why Businesses Choose Quote in Code."
+
+Create four value propositions.
+
+**01 — One Partner, Complete Solutions**
+
+Design, development, and management working together under one roof.
+
+**02 — Strategy Before Execution**
+
+We understand business goals before creating solutions.
+
+**03 — Built for the Future**
+
+We focus on scalable, reliable, and practical digital solutions.
+
+**04 — Partnership Beyond Delivery**
+
+We believe in long-term relationships, continuous improvement, and ongoing support.
+
+Use clean editorial cards or a structured grid.
+
+Use geometric brand symbols to support the content.
+
+Avoid generic stock illustrations.
+
+## SECTION 06 — TESTIMONIALS
+
+Section heading:
+
+"Good Work. Real Relationships."
+
+Create a clean testimonial section.
+
+Each testimonial should contain:
+- Client name
+- Client designation
+- Company name
+- Feedback
+- Optional client photo or company logo
+
+Use a premium layout with large quotation typography.
+
+A subtle carousel interaction can be used if there are multiple testimonials.
+
+Do not fabricate testimonials or client identities.
+
+Use clearly marked placeholder content until real testimonials are supplied.
+
+## SECTION 07 — FAQ
+
+Section heading:
+
+"Questions? We've Got Answers."
+
+Create an accordion-style FAQ section.
+
+Include questions such as:
+
+1. What services does Quote in Code provide?
+2. Can you handle both design and development?
+3. Do you work with startups and established businesses?
+4. How does your project process work?
+5. How long does a typical project take?
+6. Do you provide ongoing support and maintenance?
+7. Can you work with our existing team?
+8. How can we get started?
+
+Answers should be clear, concise, and professional.
+
+Use smooth accordion animations.
+
+Only one item needs to be open at a time.
+
+## SECTION 08 — CONTACT / PROJECT INQUIRY
+
+Section heading:
+
+"Have a Project in Mind?"
+
+Supporting text:
+
+"Tell us what you're planning. Let's turn your ideas into something meaningful."
+
+Create a clean contact form.
+
+Fields:
+
+- Full Name
+- Work Email
+- Company Name
+- Phone Number
+- Service Interested In
+- Project Budget
+- Project Details
+
+Service dropdown options:
+- Design
+- Develop
+- Manage & Grow
+- Multiple Services
+- Not Sure Yet
+
+Budget options should be editable.
+
+Add a clear Submit Inquiry button.
+
+Include proper form validation, loading state, success state, and error state.
+
+Connect the form to a functional backend or form submission service.
+
+Do not display a fake success message if the form has not actually been submitted.
+
+## SECTION 09 — FOOTER
+
+Create a premium footer using the secondary navy color #021C41.
+
+Include:
+
+**Company Information**
+Quote in Code logo.
+
+Short description:
+"We design, develop, manage, and grow digital solutions that move businesses forward."
+
+**Quick Links**
+- Home
+- Work
+- About
+- Blog
+- Contact
+
+**Our Services**
+- Design
+- Develop
+- Manage & Grow
+
+**Individual Services**
+- Logo Design
+- Brand Design
+- UI/UX Design
+- Website Development
+- App Development
+- CRM & ERP Solutions
+- SEO & Digital Marketing
+
+**Contact Information**
+Use editable placeholders for:
+- Email
+- Phone
+- Office Address
+
+**Social Media**
+- LinkedIn
+- Instagram
+- Facebook
+- Other relevant platforms
+
+Add:
+- Copyright information
+- Privacy Policy
+- Terms & Conditions
+
+Use subtle geometric patterns from the brand identity in the footer background.
+
+The footer should look sophisticated, organized, and uncluttered.
+
+---
+
+# 07. WORK PAGE
+
+URL: /work
+
+Create a dedicated portfolio and case study page.
+
+Hero heading:
+
+"Selected Work. Meaningful Impact."
+
+Supporting text:
+
+"Explore the ideas, strategies, and digital experiences we've created to help businesses move forward."
+
+Include:
+- Portfolio grid
+- 5–6 project cards
+- Project category filters
+- Project thumbnails
+- Project title
+- Industry
+- Services provided
+- Short description
+- View Case Study CTA
+
+Each case study should have a dedicated project detail route when actual project content is available.
+
+The case study layout should support:
+
+1. Project Introduction
+2. Project Overview
+3. Business Challenge
+4. Research & Strategy
+5. Design Approach
+6. Development Process
+7. Final Solution
+8. Project Gallery
+9. Results & Impact
+10. Next Project
+
+Use a premium editorial portfolio style.
+
+Do not invent project results or metrics.
+
+---
+
+# 08. ABOUT PAGE
+
+URL: /about
+
+Hero heading:
+
+"Technology Meets Creativity. That's Where Progress Begins."
+
+Supporting paragraph:
+
+"We combine design thinking, technical expertise, and strategic execution to help businesses create better digital experiences."
+
+Include these sections:
+
+**01 — Our Story**
+
+Introduce Quote in Code, its vision, mission, and purpose.
+
+**02 — What We Believe**
+
+Explain the company's approach to design, technology, collaboration, and growth.
+
+**03 — Our Approach**
+
+Show the process:
+
+Discover → Strategize → Design → Develop → Manage → Grow.
+
+**04 — Our Capabilities**
+
+Show the three main service pillars:
+- Design
+- Develop
+- Manage & Grow
+
+**05 — Our Culture & Environment**
+
+Create a section showing the working environment, team collaboration, creativity, learning, and company culture.
+
+Use authentic team photography when available.
+
+**06 — Careers**
+
+Section heading:
+
+"Build Something Meaningful With Us."
+
+Supporting text:
+
+"We're always looking for curious thinkers, creative problem-solvers, and passionate people who want to make an impact."
+
+Create an opening positions section.
+
+Each position card should include:
+- Job Title
+- Department
+- Experience
+- Employment Type
+- Location
+- Apply Now
+
+Add an option for people to submit their resumes or apply through email.
+
+Use editable job listings.
+
+Do not invent existing vacancies.
+
+---
+
+# 09. BLOG PAGE
+
+URL: /blog
+
+Hero heading:
+
+"Insights, Ideas & Perspectives."
+
+Supporting text:
+
+"Thoughts on design, technology, business, and the digital world."
+
+Create a premium editorial blog layout.
+
+Include:
+- Featured blog article
+- 4–6 blog cards
+- Blog thumbnails
+- Categories
+- Publication date
+- Reading time
+- Article title
+- Short description
+- Read Article CTA
+
+Possible categories:
+- Design
+- Technology
+- Business
+- Branding
+- Development
+- Digital Growth
+
+Each blog card should navigate to its own article page.
+
+Create a reusable blog article template containing:
+- Article title
+- Cover image
+- Author
+- Date
+- Reading time
+- Article content
+- Related articles
+- Share options
+
+Use editable placeholder articles until actual blog content is supplied.
+
+---
+
+# 10. CONTACT PAGE
+
+URL: /contact
+
+Hero heading:
+
+"Let's Build Something Great Together."
+
+Supporting text:
+
+"Have an idea, a challenge, or a project in mind? We'd love to hear about it."
+
+Create a dedicated contact page with:
+
+**Contact Form**
+
+- Full Name
+- Email Address
+- Phone Number
+- Company Name
+- Service Required
+- Budget Range
+- Project Description
+
+**Other Contact Information**
+
+- Email
+- Phone
+- Office Location
+- Social Links
+
+Add a clean visual element using the brand's geometric pattern system.
+
+The form must be fully functional and connected to a backend or submission service.
+
+---
+
+# 11. SERVICES PAGES
+
+Create three individual service pages.
+
+Each service page should have:
+- Dedicated hero
+- Clear value proposition
+- Service introduction
+- Individual service sections
+- Process/workflow
+- Benefits
+- Related work
+- FAQs
+- Contact CTA
+
+Each individual service must have its own section with a unique ID so it can be linked directly from the navigation menu.
+
+## PAGE 01 — DESIGN
+
+URL: /services/design
+
+Hero heading:
+
+"Design That Gives Your Brand a Distinct Identity."
+
+Supporting text:
+
+"We create meaningful brand identities and digital experiences that combine creativity, clarity, and purpose."
+
+Create five dedicated sections.
+
+**01 — Logo Design**
+
+Explain logo strategy, conceptualization, symbol development, typography, and final logo systems.
+
+**02 — Brand Design**
+
+Explain brand identity, visual systems, color palettes, typography, guidelines, and brand applications.
+
+**03 — UI/UX Design**
+
+Explain user research, user flows, wireframes, interface design, prototypes, and design systems.
+
+**04 — Graphic Design**
+
+Explain marketing creatives, social media graphics, digital assets, presentations, and promotional materials.
+
+**05 — Creative Design**
+
+Explain creative direction, visual concepts, campaign design, and innovative brand experiences.
+
+Each section should have:
+- Service title
+- Short introduction
+- Detailed description
+- Key capabilities
+- Relevant visual or illustration
+- CTA
+
+## PAGE 02 — DEVELOP
+
+URL: /services/develop
+
+Hero heading:
+
+"Powerful Technology. Built Around Your Business."
+
+Supporting text:
+
+"We develop reliable, scalable, and user-focused digital solutions that turn business ideas into reality."
+
+Create five dedicated sections.
+
+**01 — Website Development**
+
+Business websites, corporate websites, landing pages, responsive websites, and custom website solutions.
+
+**02 — App Development**
+
+Mobile application design implementation and development for relevant platforms.
+
+**03 — Web App Development**
+
+Custom web applications, dashboards, portals, and interactive digital platforms.
+
+**04 — CRM Development**
+
+Custom customer relationship management solutions, automation, lead management, and business workflows.
+
+**05 — ERP Solutions**
+
+Business process management, enterprise resource planning, integrations, and operational solutions.
+
+Each service section must include:
+- Service title
+- Introduction
+- Capabilities
+- Key benefits
+- Supporting visuals
+- CTA
+
+## PAGE 03 — MANAGE & GROW
+
+URL: /services/manage-grow
+
+Hero heading:
+
+"Beyond Launch. We Help Your Business Grow."
+
+Supporting text:
+
+"From managing digital operations to improving visibility and engagement, we help your business keep moving forward."
+
+Create four dedicated sections.
+
+**01 — Project Management**
+
+Planning, coordination, timelines, execution, and delivery management.
+
+**02 — SEO**
+
+Search engine optimization, technical SEO, on-page optimization, content optimization, and organic visibility.
+
+**03 — Digital Marketing**
+
+Digital strategy, online campaigns, performance marketing, and audience growth.
+
+**04 — Social Media Management**
+
+Social media strategy, content planning, creative development, publishing, and audience engagement.
+
+Each service section must include:
+- Service title
+- Description
+- Capabilities
+- Benefits
+- Supporting graphics
+- CTA
+
+At the end of each service page, include a strong contact CTA.
+
+---
+
+# 12. POPUP / MODAL
+
+Create a premium popup component.
+
+Use a clean design consistent with the Quote in Code brand.
+
+It should contain:
+- Small brand icon
+- Clear headline
+- Short supporting message
+- CTA
+- Close button
+
+The popup must not interrupt the user experience unnecessarily.
+
+**Timing requirement:** Implement the popup after 15 seconds on the website, once per browsing session. Do not show it immediately on page load.
+
+If the intended trigger is instead after 15 successful contact form submissions, make this threshold configurable.
+
+Ensure the popup does not appear repeatedly after closing it.
+
+---
+
+# 13. INTERACTIONS & ANIMATIONS
+
+Use subtle, polished animations.
+
+The website should feel alive without becoming distracting.
+
+**Navigation**
+- Smooth dropdown transitions
+- Active page indicators
+- Mobile menu animation
+
+**Hero**
+- Smooth wave movement or gentle animated wave reveal
+- Subtle line animation
+- Text fade-in
+
+**Service Cards**
+- Slight hover movement
+- Subtle pattern animation
+- Smooth CTA transitions
+
+**Project Cards**
+- Image reveal or subtle zoom
+- Smooth hover effects
+
+**Scrolling**
+- Subtle fade-up reveals
+- Gentle section transitions
+- Avoid excessive parallax
+
+**Buttons**
+- Smooth hover transitions
+- Clear interactive states
+- Consistent visual treatment
+
+Use CSS, SVG, or lightweight animation libraries where appropriate.
+
+Prioritize performance and accessibility.
+
+Respect reduced-motion preferences.
+
+---
+
+# 14. RESPONSIVE DESIGN
+
+The entire website must work perfectly across:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+Desktop:
+Use spacious layouts, editorial compositions, and large typography.
+
+Tablet:
+Adjust grids, spacing, and typography appropriately.
+
+Mobile:
+- Use a clean mobile navigation menu.
+- Stack two-column layouts.
+- Reposition the hero wave graphic without losing its visual identity.
+- Maintain readable typography.
+- Make cards full-width where appropriate.
+- Ensure buttons and forms are touch-friendly.
+- Prevent horizontal overflow.
+- Keep all content accessible.
+
+Do not simply shrink the desktop design.
+
+Create thoughtful responsive compositions.
+
+---
+
+# 15. TECHNICAL REQUIREMENTS
+
+Build a real, functional, multi-page website.
+
+Requirements:
+
+- Reusable components
+- Clean component architecture
+- Proper page routing
+- Responsive layouts
+- Semantic HTML
+- Accessible navigation
+- Functional dropdowns
+- Working internal links
+- Functional contact form
+- Form validation
+- SEO-friendly page titles and descriptions
+- Optimized images
+- Fast loading performance
+- Proper loading and error states
+- Accessible keyboard interactions
+- Responsive typography
+- Reusable service sections
+- Reusable project cards
+- Reusable blog cards
+
+Use a suitable modern technology stack supported by the development environment.
+
+Do not create a single long static landing page pretending to be a multi-page website.
+
+Every specified page must be accessible through its own route.
+
+Keep all content easy to edit.
+
+Use a CMS or structured content data where appropriate for:
+- Projects
+- Blogs
+- Testimonials
+- Careers
+- Services
+
+Do not create fake backend functionality.
+
+If an external integration is required, clearly identify the configuration needed.
+
+---
+
+# 16. DESIGN QUALITY RULES
+
+These rules are extremely important.
+
+1. Do not use a generic IT agency template.
+2. Do not overuse gradients.
+3. Do not add unnecessary glassmorphism.
+4. Do not use excessive shadows.
+5. Do not use random illustrations.
+6. Do not use inconsistent corner radii.
+7. Do not use too many colors.
+8. Do not overcrowd sections with content.
+9. Do not use generic icons when brand-inspired icons can be created.
+10. Do not make every section look identical.
+11. Maintain generous whitespace.
+12. Use strong typography hierarchy.
+13. Maintain consistent alignment and spacing.
+14. Use visual storytelling across sections.
+15. Keep the design premium, minimal, and professional.
+
+The website should have a clear visual rhythm. Alternate between spacious white sections, subtle light-blue backgrounds, and carefully selected navy sections.
+
+Use the geometric pattern system as a recognizable brand asset, not merely decoration.
+
+---
+
+# 17. FINAL EXPECTATION
+
+Deliver a complete, polished, production-oriented website for Quote in Code.
+
+The result must include:
+
+- All 8 specified pages
+- Complete homepage with 9 sections
+- Three dedicated service pages
+- Individual service sections
+- Working navigation
+- Services mega menu
+- Work portfolio layout
+- About and careers sections
+- Blog listing and article template
+- Contact page and functional inquiry form
+- Popup component
+- Responsive mobile experience
+- Brand-inspired graphics
+- Consistent design system
+- Smooth, premium interactions
+
+**MOST IMPORTANT DESIGN PRIORITY:**
+
+The homepage Hero and About sections must closely follow the supplied website reference.
+
+The rest of the website must extend the same visual identity while introducing creative layouts, custom graphics, geometric patterns, and strong editorial compositions.
+
+Do not sacrifice design quality for speed.
+
+Do not stop after creating the homepage. Complete the entire website.
+
+Before considering the project finished, review every page, every navigation link, every service section, every interaction, and every responsive breakpoint.
+
+The final result should look like a premium international creative technology agency website — distinctive, trustworthy, minimal, and memorable.
+
+**Quote in Code — We Design. We Develop. We Manage. We Grow.**
