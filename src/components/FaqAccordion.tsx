@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 interface FaqItem {
   question: string;
@@ -10,7 +10,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-[var(--color-line-subtle)] border-t border-b border-[var(--color-line-subtle)]">
+    <div className="divide-y divide-[#E5E9F0] border-b border-[#E5E9F0]">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         const panelId = `faq-panel-${idx}`;
@@ -25,18 +25,16 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               className="w-full py-6 flex items-center justify-between gap-6 text-left group cursor-pointer"
             >
-              <span className="font-[var(--font-display)] text-lg md:text-[19px] font-medium text-[#191919] group-hover:text-[#0D6DF2] transition-colors">
+              <span className="font-[var(--font-display)] text-[16px] md:text-[17px] font-medium text-[#191919] group-hover:text-[#0D6DF2] transition-colors">
                 {item.question}
               </span>
               <span
-                className={`shrink-0 w-9 h-9 rounded-sm border flex items-center justify-center transition-colors ${
-                  isOpen
-                    ? 'border-[#0D6DF2] bg-[#0D6DF2] text-white'
-                    : 'border-[#DCEAFF] text-[#0D6DF2] group-hover:border-[#0D6DF2]'
-                }`}
+                className="shrink-0 w-7 h-7 flex items-center justify-center text-[#666666] group-hover:text-[#0D6DF2] transition-colors"
                 aria-hidden="true"
               >
-                {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#0D6DF2]' : ''}`}
+                />
               </span>
             </button>
             <div
@@ -48,7 +46,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="pb-6 pr-12 type-b2 text-[#404040] max-w-3xl">
+                <p className="pb-6 pr-8 text-[14px] leading-[1.7] text-[#666666] max-w-3xl">
                   {item.answer}
                 </p>
               </div>

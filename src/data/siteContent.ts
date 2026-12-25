@@ -66,6 +66,7 @@ export interface CaseStudy {
   patternVariant?: 'navy-arcs' | 'blue-lattice' | 'slate-modules';
   featuredSpan?: 'wide' | 'standard';
   isPlaceholder: boolean;
+  metrics?: { value: string; label: string }[];
   overview: string;
   challenge: string;
   researchStrategy: string;
@@ -103,6 +104,7 @@ export interface TestimonialItem {
   clientName: string;
   designation: string;
   companyName: string;
+  portrait?: string;
   isPlaceholder: boolean;
 }
 
@@ -159,21 +161,21 @@ export const HOME_STATS: {
     id: 'clients',
     value: '50+',
     label: 'Clients Served',
-    description: 'Building lasting partnerships through thoughtful digital work.',
+    description: 'Clients Served Building lasting partnerships through work.',
     glyph: 'convergePeak',
   },
   {
     id: 'projects',
     value: '100+',
     label: 'Projects Delivered',
-    description: 'Turning business requirements into dependable digital products.',
+    description: 'Projects Delivered Turning business requirements into reality.',
     glyph: 'twinArcs',
   },
   {
     id: 'experts',
     value: '15+',
-    label: 'Experts & Collaborators',
-    description: 'Designers and engineers focused on scalable digital solutions.',
+    label: 'Skilled Engineers',
+    description: 'Skilled engineers building reliable, scalable digital solutions.',
     glyph: 'concaveDiamond',
   },
 ];
@@ -742,6 +744,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     image: '/src/assets/images/work_brand_identity_1798029231277.jpg',
     featuredSpan: 'wide',
     isPlaceholder: true,
+    metrics: [
+      { value: '12+', label: 'Brand Assets' },
+      { value: '1', label: 'Unified System' },
+      { value: '100%', label: 'Vector Ready' },
+    ],
     overview:
       'This editable case study outlines how Quote in Code documents brand strategy, visual identity design, and multi-channel rollout for growing organizations. Replace this text with approved client details.',
     challenge:
@@ -771,6 +778,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     image: '/src/assets/images/work_web_platform_1798029229523.jpg',
     featuredSpan: 'standard',
     isPlaceholder: true,
+    metrics: [
+      { value: '10+', label: 'Key Pages' },
+      { value: 'A+', label: 'Mobile Ready' },
+      { value: '3×', label: 'Clearer Flows' },
+    ],
     overview:
       'An editable template illustrating how strategy, clean page hierarchy, and modern frontend engineering come together in a corporate website engagement.',
     challenge:
@@ -788,32 +800,37 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'sample-mobile-product-experience',
-    title: 'Sample Field Operations Mobile App',
-    clientLabel: '[Client Name — Placeholder]',
-    industry: 'Operations & Logistics',
+    title: 'Making Every Journey Shared',
+    clientLabel: 'Express Gaadi (Reference Sample)',
+    industry: 'Mobility & Transport',
     category: 'App Development',
     pillar: 'develop',
     servicesProvided: ['UI/UX Design', 'App Development', 'Project Management'],
     year: 'Editable Sample',
     shortDescription:
-      'Placeholder case study outlining a clean mobile interface for task tracking, activity logs, and team updates.',
+      'Express Gaadi connects drivers and passengers travelling in the same direction, making intercity travel more accessible.',
     image: '/src/assets/images/work_mobile_app_1798029230393.jpg',
     featuredSpan: 'standard',
     isPlaceholder: true,
+    metrics: [
+      { value: '10k+', label: 'App Downloads' },
+      { value: '8k+', label: 'Registered Users' },
+      { value: '4k+', label: 'Total Rides' },
+    ],
     overview:
-      'Editable sample demonstrating mobile product design and implementation tailored for teams working away from desktop screens.',
+      'Editable sample demonstrating mobile product design and implementation connecting drivers and passengers for streamlined intercity travel.',
     challenge:
-      '[Insert business challenge: e.g., field staff relying on paper notes and delayed end-of-day updates across multiple sites.]',
+      '[Insert business challenge: e.g., commuters lacking a trustworthy, simple mobile experience to coordinate shared intercity journeys.]',
     researchStrategy:
-      '[Insert research & strategy summary: user shadowing, touch-target ergonomics, and offline-first workflow prioritization.]',
+      '[Insert research & strategy summary: rider interviews, quick-booking ergonomics, and trust-first verification flows.]',
     designApproach:
-      'High-contrast light-mode layouts with clear progress cards, concise labels, and single-thumb navigation patterns.',
+      'High-contrast light-mode layouts with clear trip cards, concise labels, and single-thumb navigation patterns.',
     developmentProcess:
       'Structured component architecture connecting mobile screens to validated API endpoints with clear loading and error handling.',
     finalSolution:
-      'A cohesive mobile application template enabling clear project overviews, activity logging, and structured status reporting.',
+      'A cohesive mobile application template enabling clear trip discovery, rider profiles, and seamless booking.',
     resultsNote:
-      'No verified adoption metrics supplied yet. Add confirmed outcomes once published.',
+      'Reference metrics shown from design mockup — confirm and update with verified production analytics prior to final launch.',
   },
   {
     slug: 'sample-enterprise-workflow-dashboard',
@@ -829,6 +846,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     image: '/src/assets/images/work_enterprise_system_1798029232427.jpg',
     featuredSpan: 'wide',
     isPlaceholder: true,
+    metrics: [
+      { value: '5+', label: 'Core Modules' },
+      { value: '24/7', label: 'Live Visibility' },
+      { value: '100%', label: 'Role-Based' },
+    ],
     overview:
       'Editable sample presenting how Quote in Code documents custom internal software, dashboards, and integrated workflow platforms.',
     challenge:
@@ -940,33 +962,97 @@ export const VALUE_PROPOSITIONS: {
   },
 ];
 
-// Clearly marked editable placeholders — replace with approved client testimonials before publishing
+export const VALUE_PROPOSITIONS_HOME: {
+  title: string;
+  description: string;
+  glyph: BrandGlyphName;
+}[] = [
+  {
+    title: 'One team, start to finish',
+    description:
+      'Design, development and management sit together, so you only brief us once.',
+    glyph: 'convergePeak',
+  },
+  {
+    title: 'Built to grow with you',
+    description:
+      'Practical, scalable foundations that make room for new features as you grow.',
+    glyph: 'openRing',
+  },
+  {
+    title: 'Strategy comes first',
+    description:
+      'We learn your goals and your users before we design a screen or write code.',
+    glyph: 'twinArcs',
+  },
+  {
+    title: 'With you after launch',
+    description:
+      'We keep improving and supporting your product after the first release.',
+    glyph: 'mirrorArcs',
+  },
+];
+
+// Reference design testimonial slots — replace with approved client testimonials before publishing
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 't1',
     quote:
-      '“[Placeholder testimonial: Add verified client feedback describing how Quote in Code combined strategy, design, and engineering to deliver a reliable digital solution.]”',
-    clientName: '[Client Name]',
-    designation: '[Designation / Role]',
-    companyName: '[Company Name]',
+      '"Quote in Code understood our vision perfectly and transformed our ideas into a clean, professional digital experience. The entire process felt smooth and well-organized. We appreciated how they balanced our business requirements with thoughtful design."',
+    clientName: 'Rahul Sharma',
+    designation: 'Founder, Startup Company',
+    companyName: 'Quote in Code Partner',
+    portrait: '/src/assets/images/testimonial_portrait_1798183613989.jpg',
     isPlaceholder: true,
   },
   {
     id: 't2',
     quote:
-      '“[Placeholder testimonial: Add verified client quote highlighting clear communication, dependable delivery, and seamless collaboration with your team.]”',
-    clientName: '[Client Name]',
-    designation: '[Designation / Role]',
+      '"From brand guidelines to our responsive web platform, having design and engineering under one roof saved us weeks of back-and-forth and kept every detail consistent."',
+    clientName: '[Client Name — Slot 2]',
+    designation: 'Director of Operations',
     companyName: '[Company Name]',
+    portrait: '/src/assets/images/about_studio_culture_1798029229362.jpg',
     isPlaceholder: true,
   },
   {
     id: 't3',
     quote:
-      '“[Placeholder testimonial: Add verified feedback detailing ongoing support, post-launch optimization, and long-term partnership value.]”',
-    clientName: '[Client Name]',
+      '"Their team asked the right questions before touching a screen or line of code. The resulting workflow platform feels intuitive for our staff from day one."',
+    clientName: '[Client Name — Slot 3]',
+    designation: 'Product Lead',
+    companyName: '[Company Name]',
+    portrait: '/src/assets/images/work_enterprise_system_1798029232427.jpg',
+    isPlaceholder: true,
+  },
+  {
+    id: 't4',
+    quote:
+      '"Clear communication, steady milestone updates, and clean handoff documentation made collaborating with Quote in Code effortless across time zones."',
+    clientName: '[Client Name — Slot 4]',
+    designation: 'Marketing Head',
+    companyName: '[Company Name]',
+    portrait: '/src/assets/images/work_brand_identity_1798029231277.jpg',
+    isPlaceholder: true,
+  },
+  {
+    id: 't5',
+    quote:
+      '"Beyond launch, their ongoing management and SEO support helped us refine key customer journeys and keep momentum moving forward."',
+    clientName: '[Client Name — Slot 5]',
+    designation: 'Co-Founder',
+    companyName: '[Company Name]',
+    portrait: '/src/assets/images/work_web_platform_1798029229523.jpg',
+    isPlaceholder: true,
+  },
+  {
+    id: 't6',
+    quote:
+      '"Replace this slot with verified client feedback showcasing design craft, engineering reliability, and long-term partnership outcomes."',
+    clientName: '[Client Name — Slot 6]',
     designation: '[Designation / Role]',
     companyName: '[Company Name]',
+    portrait: '/src/assets/images/work_mobile_app_1798029230393.jpg',
     isPlaceholder: true,
   },
 ];

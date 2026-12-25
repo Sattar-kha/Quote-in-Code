@@ -1,3 +1,4 @@
+import { useEffect, useId, useRef } from 'react';
 import type { BrandGlyphName } from '../data/siteContent';
 
 interface BrandGlyphProps {
@@ -334,6 +335,352 @@ export function FooterBrandPattern({ className = '' }: { className?: string }) {
       <path d="M240 120A72 72 0 0 1 384 120" stroke="#FFFFFF" strokeOpacity="0.05" strokeWidth="16" />
       <path d="M384 190A72 72 0 0 1 240 190" stroke="#0D6DF2" strokeOpacity="0.12" strokeWidth="16" />
       <circle cx="520" cy="86" r="24" stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="6" />
+    </svg>
+  );
+}
+
+/**
+ * Exact animated SVG hero background ported from quote-in-code-background.html.
+ * Convergence tip sits at (600, 430) in viewBox "0 90 1440 680" — exact 50% vertical center.
+ */
+const HERO_CURVES: { y0: number; color: string; delay: number }[] = [
+  { y0: 110, color: '#ffffff', delay: -2.5 },
+  { y0: 750, color: '#9fd8ff', delay: -3.4 },
+  { y0: 185, color: '#9fd8ff', delay: 0.0 },
+  { y0: 675, color: '#ffffff', delay: -0.9 },
+  { y0: 260, color: '#ffffff', delay: -1.0 },
+  { y0: 600, color: '#9fd8ff', delay: -1.9 },
+  { y0: 335, color: '#9fd8ff', delay: -2.0 },
+  { y0: 525, color: '#ffffff', delay: -2.9 },
+];
+
+function cubicBezierPoint(y0: number, t: number): [number, number] {
+  // Cubic bezier: P0(0, y0), P1(300, y0), P2(300, 430), P3(600, 430)
+  const u = 1 - t;
+  const tt = t * t;
+  const uu = u * u;
+  const uuu = uu * u;
+  const ttt = tt * t;
+  const x = 3 * uu * t * 300 + 3 * u * tt * 300 + ttt * 600;
+  const y = uuu * y0 + 3 * uu * t * y0 + 3 * u * tt * 430 + ttt * 430;
+  return [x, y];
+}
+
+export function HeroAnimatedBackground({ className = '' }: { className?: string }) {
+  const uid = useId().replace(/:/g, '');
+  const idQe = `${uid}-qe`;
+  const idQl = `${uid}-ql`;
+  const idD = `${uid}-d`;
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const VB_X = 0;
+    const VB_Y = 90;
+    const VB_W = 1440;
+    const VB_H = 680;
+    const PERIOD = 3.6;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+    };
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    let rafId = 0;
+
+    const drawFrame = (timeSec: number) => {
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w === 0 || h === 0) return;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Match SVG preserveAspectRatio="xMinYMid slice"
+      const scale = Math.max(w / VB_W, h / VB_H);
+      const offsetX = 0; // xMin
+      const offsetY = (h - VB_H * scale) * 0.5; // YMid
+
+      ctx.save();
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(scale, scale);
+      ctx.translate(-VB_X, -VB_Y);
+
+      // 8 pulsing comet strokes along the exact cubic bezier paths
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      for (const curve of HERO_CURVES) {
+        const phase = (((timeSec - curve.delay) % PERIOD) + PERIOD) % PERIOD;
+        const progress = phase / PERIOD; // 0 -> 1 travelling from x=0 to x=600
+        const tEnd = progress * 1.09;
+        const tStart = tEnd - 0.09;
+
+        const clampedStart = Math.max(0, tStart);
+        const clampedEnd = Math.min(1, tEnd);
+        if (clampedEnd <= clampedStart) continue;
+
+        ctx.strokeStyle = curve.color;
+        ctx.beginPath();
+        const steps = 10;
+        for (let i = 0; i <= steps; i++) {
+          const t = clampedStart + ((clampedEnd - clampedStart) * i) / steps;
+          const [px, py] = cubicBezierPoint(curve.y0, t);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      // Travelling light highlight along the horizontal #ql axis beam (y=428, height=4, width=180)
+      const beamPhase = (((timeSec % PERIOD) + PERIOD) % PERIOD) / PERIOD;
+      const rx = 440 + beamPhase * 1020;
+      const beamGrad = ctx.createLinearGradient(rx, 0, rx + 180, 0);
+      beamGrad.addColorStop(0, 'rgba(159, 216, 255, 0)');
+      beamGrad.addColorStop(0.6, 'rgba(159, 216, 255, 1)');
+      beamGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = beamGrad;
+      ctx.fillRect(rx, 428, 180, 4);
+
+      ctx.restore();
+    };
+
+    if (prefersReduced) {
+      drawFrame(1.4);
+    } else {
+      const start = performance.now();
+      const tick = (now: number) => {
+        drawFrame((now - start) / 1000);
+        rafId = window.requestAnimationFrame(tick);
+      };
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, []);
+
+  return (
+    <div className={`relative qic-bg ${className}`} aria-hidden="true">
+      <svg
+        aria-hidden="true"
+        viewBox="0 90 1440 680"
+        preserveAspectRatio="xMinYMid slice"
+        className="block w-full h-full"
+      >
+        <defs>
+          <linearGradient id={idQe} gradientUnits="userSpaceOnUse" x1="0" x2="600" y1="0" y2="1">
+            <stop offset="0.65" stopColor="#fff" />
+            <stop offset="1" stopColor="#6cc4ff" />
+          </linearGradient>
+          <linearGradient id={idQl} gradientUnits="userSpaceOnUse" x1="470" x2="900" y1="0" y2="1">
+            <stop offset="0" stopColor="#6cc4ff" stopOpacity="0" />
+            <stop offset="0.25" stopColor="#6cc4ff" stopOpacity="0.7" />
+            <stop offset="0.4" stopColor="#4aa6fa" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#0d6ef2" />
+          </linearGradient>
+          <linearGradient id={idD} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="1">
+            <stop offset="0" stopColor="#0a46c8" stopOpacity="0.36" />
+            <stop offset="0.55" stopColor="#0d6ef2" stopOpacity="0.36" />
+            <stop offset="1" stopColor="#6cc4ff" stopOpacity="0.72" />
+          </linearGradient>
+        </defs>
+
+        <path d="M0 110C300 110 300 430 600 430C300 430 300 750 0 750Z" fill={`url(#${idD})`} />
+        <path d="M0 185C300 185 300 430 600 430C300 430 300 675 0 675Z" fill={`url(#${idD})`} />
+        <path d="M0 260C300 260 300 430 600 430C300 430 300 600 0 600Z" fill={`url(#${idD})`} />
+        <path d="M0 335C300 335 300 430 600 430C300 430 300 525 0 525Z" fill={`url(#${idD})`} />
+
+        {HERO_CURVES.map((c) => (
+          <path
+            key={c.y0}
+            d={`M0 ${c.y0}C300 ${c.y0} 300 430 600 430`}
+            fill="none"
+            stroke={`url(#${idQe})`}
+            strokeWidth="1.5"
+          />
+        ))}
+
+        <rect x="470" y="428.5" width="970" height="3" fill={`url(#${idQl})`} />
+      </svg>
+
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute inset-0 w-full h-full block"
+      />
+    </div>
+  );
+}
+
+/**
+ * Symmetrical curved white/blue connector lines branching down into 3 hollow circular dots
+ * positioned above the 3 white service cards in the deep navy section.
+ */
+export function ServiceBranchConnectors({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 1200 130"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMax meet"
+    >
+      <defs>
+        <linearGradient id="qic-branch-grad" x1="600" y1="0" x2="600" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.12" />
+          <stop offset="0.35" stopColor="#FFFFFF" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.95" />
+        </linearGradient>
+      </defs>
+      {/* Left branch fanning to center of col 1 (x ≈ 190) */}
+      <path
+        d="M582 0 C582 68, 190 22, 190 108"
+        stroke="url(#qic-branch-grad)"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M590 0 C590 58, 224 28, 224 108"
+        stroke="#FFFFFF"
+        strokeOpacity="0.22"
+        strokeWidth="1"
+      />
+      {/* Center vertical spine */}
+      <path d="M596 0 C596 42, 598 70, 600 108" stroke="url(#qic-branch-grad)" strokeWidth="1.4" />
+      <path d="M604 0 C604 42, 602 70, 600 108" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />
+      {/* Right branch fanning to center of col 3 (x ≈ 1010) */}
+      <path
+        d="M618 0 C618 68, 1010 22, 1010 108"
+        stroke="url(#qic-branch-grad)"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M610 0 C610 58, 976 28, 976 108"
+        stroke="#FFFFFF"
+        strokeOpacity="0.22"
+        strokeWidth="1"
+      />
+
+      {/* 3 Circular endpoints sitting at top edge of the 3 cards */}
+      <circle cx="190" cy="116" r="7" fill="#FFFFFF" stroke="#021C41" strokeWidth="2.5" />
+      <circle cx="600" cy="116" r="7" fill="#FFFFFF" stroke="#021C41" strokeWidth="2.5" />
+      <circle cx="1010" cy="116" r="7" fill="#FFFFFF" stroke="#021C41" strokeWidth="2.5" />
+    </svg>
+  );
+}
+
+/**
+ * Airy circular modular arc rosette matching the pale-blue geometric emblem
+ * centered inside each white service card on the deep navy band.
+ */
+export function ServiceRosettePattern({
+  variant = 'design',
+  className = '',
+}: {
+  variant?: 'design' | 'develop' | 'manage-grow';
+  className?: string;
+}) {
+  const rotationOffset = variant === 'develop' ? 22.5 : variant === 'manage-grow' ? 45 : 0;
+  const segments = Array.from({ length: 8 }, (_, i) => i * 45 + rotationOffset);
+
+  return (
+    <svg
+      viewBox="0 0 180 180"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <g className="transition-transform duration-700 ease-out group-hover:rotate-[15deg]" style={{ transformOrigin: '90px 90px' }}>
+        {segments.map((angle) => (
+          <g key={angle} transform={`rotate(${angle} 90 90)`}>
+            <path
+              d="M90 18 A44 44 0 0 1 134 62"
+              stroke="#C9DFFB"
+              strokeWidth="11"
+              strokeLinecap="round"
+            />
+            <path
+              d="M90 42 A26 26 0 0 1 116 68"
+              stroke="#DCEBFF"
+              strokeWidth="9"
+              strokeLinecap="round"
+            />
+            <circle cx="90" cy="18" r="3" fill="#FFFFFF" fillOpacity="0.65" />
+          </g>
+        ))}
+        <circle cx="90" cy="90" r="14" fill="#FFFFFF" />
+        <circle cx="90" cy="90" r="8" stroke="#C9DFFB" strokeWidth="3" strokeDasharray="12 10" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Giant edge-to-edge primary blue (#0D6DF2) Quote in Code mark + wordmark
+ * spanning the bottom of the deep navy footer.
+ */
+export function FooterHugeWordmark({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 1280 170"
+      fill="none"
+      className={`w-full h-auto block ${className}`}
+      role="img"
+      aria-label="Quote in Code"
+    >
+      {/* Crisp geometric Quote in Code arc mark matching quote_in_code_logo_8ac2fdcf.png */}
+      <g transform="translate(4, 18)">
+        <rect x="0" y="0" width="28" height="132" rx="14" fill="#0D6DF2" />
+        <path
+          d="M28 66 C66 66, 94 40, 94 6"
+          stroke="#0D6DF2"
+          strokeWidth="26"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <path
+          d="M28 66 C66 66, 94 92, 94 126"
+          stroke="#0D6DF2"
+          strokeWidth="26"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <path
+          d="M90 36 A30 30 0 0 1 90 96"
+          stroke="#0D6DF2"
+          strokeWidth="20"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </g>
+
+      {/* Bold Parkinsans Wordmark spanning full remaining container width */}
+      <text
+        x="150"
+        y="138"
+        fill="#0D6DF2"
+        fontFamily="Parkinsans, system-ui, -apple-system, sans-serif"
+        fontSize="158"
+        fontWeight="600"
+        letterSpacing="-6"
+      >
+        Quote in Code
+      </text>
     </svg>
   );
 }

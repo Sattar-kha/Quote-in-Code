@@ -106,124 +106,123 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Zone 2: Desktop Primary Links */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary navigation">
-          <div
-            ref={dropdownRef}
-            className="relative"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          >
-            <button
-              type="button"
-              aria-expanded={megaOpen}
-              aria-haspopup="menu"
-              onClick={handleServicesClick}
-              className={`${navLinkClass(isServicesActive || megaOpen)} flex items-center gap-1.5 cursor-pointer`}
-            >
-              <span>Services</span>
-              <ChevronDown
-                className={`w-4 h-4 transition-transform duration-200 ${megaOpen ? 'rotate-180 text-[#0D6DF2]' : ''}`}
-                aria-hidden="true"
-              />
-              {isServicesActive && (
-                <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
-              )}
-            </button>
-
-            {/* 3-Column Mega Menu with top hover bridge */}
+        {/* Zone 2 & 3: Right-aligned Primary Links + Start Project CTA matching mockup */}
+        <div className="flex items-center gap-8 shrink-0">
+          <nav className="hidden lg:flex items-center gap-8" aria-label="Primary navigation">
             <div
-              role="menu"
-              aria-label="Services menu"
-              aria-hidden={!megaOpen}
-              className={`fixed left-0 right-0 top-[76px] z-50 bg-white border-b border-[#E5E9F0] shadow-[0_18px_40px_-20px_rgba(2,28,65,0.14)] transition-all duration-200 origin-top ${
-                megaOpen
-                  ? 'opacity-100 translate-y-0 visible pointer-events-auto'
-                  : 'opacity-0 -translate-y-2 invisible pointer-events-none'
-              }`}
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
             >
-              {/* Invisible hover bridge above panel */}
-              <div className="absolute -top-6 left-0 right-0 h-6" aria-hidden="true" />
-              <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-10 grid grid-cols-3 gap-10">
-                {SERVICE_PILLARS.map((pillar) => (
-                  <div
-                    key={pillar.key}
-                    className="flex flex-col justify-between border-r border-[#EEF2F7] last:border-r-0 pr-8 last:pr-0"
-                  >
-                    <div>
-                      <div className="flex items-center gap-3 mb-4">
-                        <span className="text-[#0D6DF2]">
-                          <BrandGlyph name={pillar.glyph} className="w-6 h-6" />
-                        </span>
-                        <h3 className="font-[var(--font-display)] text-[18px] font-medium text-[#191919]">
-                          {pillar.title}
-                        </h3>
-                      </div>
-                      <ul className="space-y-2.5 mb-6">
-                        {pillar.services.map((service) => (
-                          <li key={service.id}>
-                            <Link
-                              role="menuitem"
-                              tabIndex={megaOpen ? 0 : -1}
-                              to={`${pillar.path}#${service.id}`}
-                              onClick={() => setMegaOpen(false)}
-                              className="group flex items-center justify-between text-[14px] text-[#404040] hover:text-[#0D6DF2] transition-colors py-1"
-                            >
-                              <span>{service.title}</span>
-                              <ArrowRight
-                                className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#0D6DF2]"
-                                aria-hidden="true"
-                              />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+              <button
+                type="button"
+                aria-expanded={megaOpen}
+                aria-haspopup="menu"
+                onClick={handleServicesClick}
+                className={`${navLinkClass(isServicesActive || megaOpen)} flex items-center gap-1 cursor-pointer`}
+              >
+                <span>Services</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${megaOpen ? 'rotate-180 opacity-100 text-[#0D6DF2]' : ''}`}
+                  aria-hidden="true"
+                />
+                {isServicesActive && (
+                  <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
+                )}
+              </button>
 
-                    <Link
-                      role="menuitem"
-                      tabIndex={megaOpen ? 0 : -1}
-                      to={pillar.path}
-                      onClick={() => setMegaOpen(false)}
-                      className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0D6DF2] border-b border-[#0D6DF2]/50 hover:border-[#0D6DF2] pb-1 w-fit transition-colors whitespace-nowrap"
+              {/* 3-Column Mega Menu with top hover bridge */}
+              <div
+                role="menu"
+                aria-label="Services menu"
+                aria-hidden={!megaOpen}
+                className={`fixed left-0 right-0 top-[76px] z-50 bg-white border-b border-[#E5E9F0] shadow-[0_18px_40px_-20px_rgba(2,28,65,0.14)] transition-all duration-200 origin-top ${
+                  megaOpen
+                    ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+                    : 'opacity-0 -translate-y-2 invisible pointer-events-none'
+                }`}
+              >
+                {/* Invisible hover bridge above panel */}
+                <div className="absolute -top-6 left-0 right-0 h-6" aria-hidden="true" />
+                <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-10 grid grid-cols-3 gap-10">
+                  {SERVICE_PILLARS.map((pillar) => (
+                    <div
+                      key={pillar.key}
+                      className="flex flex-col justify-between border-r border-[#EEF2F7] last:border-r-0 pr-8 last:pr-0"
                     >
-                      <span>{pillar.menuCta}</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                ))}
+                      <div>
+                        <div className="flex items-center gap-3 mb-4">
+                          <span className="text-[#0D6DF2]">
+                            <BrandGlyph name={pillar.glyph} className="w-6 h-6" />
+                          </span>
+                          <h3 className="font-[var(--font-display)] text-[18px] font-medium text-[#191919]">
+                            {pillar.title}
+                          </h3>
+                        </div>
+                        <ul className="space-y-2.5 mb-6">
+                          {pillar.services.map((service) => (
+                            <li key={service.id}>
+                              <Link
+                                role="menuitem"
+                                tabIndex={megaOpen ? 0 : -1}
+                                to={`${pillar.path}#${service.id}`}
+                                onClick={() => setMegaOpen(false)}
+                                className="group flex items-center justify-between text-[14px] text-[#404040] hover:text-[#0D6DF2] transition-colors py-1"
+                              >
+                                <span>{service.title}</span>
+                                <ArrowRight
+                                  className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#0D6DF2]"
+                                  aria-hidden="true"
+                                />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <Link
+                        role="menuitem"
+                        tabIndex={megaOpen ? 0 : -1}
+                        to={pillar.path}
+                        onClick={() => setMegaOpen(false)}
+                        className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0D6DF2] border-b border-[#0D6DF2]/50 hover:border-[#0D6DF2] pb-1 w-fit transition-colors whitespace-nowrap"
+                      >
+                        <span>{pillar.menuCta}</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
 
-          <Link to="/work" className={navLinkClass(location.pathname.startsWith('/work'))}>
-            Work
-            {location.pathname.startsWith('/work') && (
-              <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
-            )}
-          </Link>
-          <Link to="/about" className={navLinkClass(location.pathname === '/about')}>
-            About
-            {location.pathname === '/about' && (
-              <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
-            )}
-          </Link>
-          <Link to="/blog" className={navLinkClass(location.pathname.startsWith('/blog'))}>
-            Blog
-            {location.pathname.startsWith('/blog') && (
-              <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
-            )}
-          </Link>
-          <Link to="/contact" className={navLinkClass(location.pathname === '/contact')}>
-            Contact
-            {location.pathname === '/contact' && (
-              <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
-            )}
-          </Link>
-        </nav>
+            <Link to="/work" className={navLinkClass(location.pathname.startsWith('/work'))}>
+              Work
+              {location.pathname.startsWith('/work') && (
+                <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
+              )}
+            </Link>
+            <Link to="/about" className={navLinkClass(location.pathname === '/about')}>
+              About
+              {location.pathname === '/about' && (
+                <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
+              )}
+            </Link>
+            <Link to="/contact" className={navLinkClass(location.pathname === '/contact')}>
+              Contact
+              {location.pathname === '/contact' && (
+                <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
+              )}
+            </Link>
+            <Link to="/blog" className={navLinkClass(location.pathname.startsWith('/blog'))}>
+              Blog
+              {location.pathname.startsWith('/blog') && (
+                <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#0D6DF2]" />
+              )}
+            </Link>
+          </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
           <Link
             to="/contact"
             className="hidden lg:inline-flex items-center justify-center px-6 py-2.5 bg-[#0D6DF2] hover:bg-[#0A58C8] text-white text-[14px] font-medium transition-colors whitespace-nowrap shrink-0"

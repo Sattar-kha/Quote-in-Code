@@ -203,6 +203,67 @@
   animation: qicSlowSpin 28s linear infinite;
 }
 
+/* Exact animated hero background rules from quote-in-code-background.html */
+.qic-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fbfcff;
+}
+
+.qic-sw {
+  transform: translateX(220px);
+  animation: qicSw 4.5s ease-in-out infinite;
+}
+
+@keyframes qicSw {
+  from {
+    transform: translateX(-320px);
+  }
+  to {
+    transform: translateX(660px);
+  }
+}
+
+.qic-pu {
+  stroke-dasharray: 9 91;
+  stroke-dashoffset: 35;
+  animation: qicPu 3.6s linear infinite;
+}
+
+@keyframes qicPu {
+  from {
+    stroke-dashoffset: 109;
+  }
+  to {
+    stroke-dashoffset: 9;
+  }
+}
+
+.qic-run {
+  transform: translateX(180px);
+  animation: qicRun 3.6s linear infinite;
+}
+
+@keyframes qicRun {
+  from {
+    transform: translateX(-160px);
+  }
+  to {
+    transform: translateX(860px);
+  }
+}
+
+.qic-br {
+  animation: qicBr 5s ease-in-out infinite;
+}
+
+@keyframes qicBr {
+  50% {
+    opacity: 0.45;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -212,10 +273,17 @@
   .animate-qic-line-extend,
   .animate-qic-fade-up,
   .animate-qic-fade-up-delay,
-  .animate-qic-slow-spin {
+  .animate-qic-slow-spin,
+  .qic-sw,
+  .qic-pu,
+  .qic-run,
+  .qic-br {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  .qic-pu {
+    stroke-dashoffset: 35 !important;
   }
   .reveal-hidden {
     opacity: 1 !important;
